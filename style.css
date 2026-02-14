@@ -1,0 +1,595 @@
+/* CINEMATIC THEME VARIABLES */
+:root {
+    --bg-color: #FFF0F5;
+    /* Deeply romantic soft pink */
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --primary: #C9184A;
+    /* Elegant Deep Red */
+    --accent: #FF4D6D;
+    /* Bright Passionate Red */
+    --gold: #FFB703;
+    /* Warm Gold */
+    --text-main: #2F2F2F;
+    --text-soft: #555555;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Quicksand', sans-serif;
+    --font-hand: 'Great Vibes', cursive;
+
+    --shadow-soft: 0 10px 40px rgba(201, 24, 74, 0.1);
+    --shadow-glow: 0 0 20px rgba(255, 77, 109, 0.3);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* PARTICLES */
+#particles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+    /* Soft noise texture */
+    background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiAvPgo8cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZjNWM1IiAvPgo8L3N2Zz4=');
+    opacity: 0.4;
+}
+
+/* HERO SECTION - WORLD CLASS */
+.hero {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(60, 10, 20, 0.4)), url('images/hero.jpg');
+    /* Fallback if image missing handled by browser to show color/gradient, or use multiple backgrounds */
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    animation: zoomSlow 30s infinite alternate;
+    filter: blur(2px);
+    /* Cinematic feel */
+}
+
+/* If image fails to load, background fallback */
+.hero-bg {
+    background-color: #FFC5C5;
+}
+
+.hero-content {
+    z-index: 2;
+    padding: 20px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero h1 {
+    font-size: 5rem;
+    font-family: var(--font-heading);
+    margin-bottom: 10px;
+    letter-spacing: -2px;
+}
+
+.hero h2 {
+    font-size: 2.2rem;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.signature {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.9;
+}
+
+.scroll-hint {
+    margin-top: 40px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    font-size: 2rem;
+    animation: bounce 2.5s infinite;
+    color: white;
+    opacity: 0.8;
+}
+
+/* CARDS & GLASSMORPHISM */
+section {
+    padding: 100px 20px;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.story-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    border-radius: 30px;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    width: 100%;
+    max-width: 1000px;
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 60px rgba(201, 24, 74, 0.2);
+}
+
+.card-image-wrapper {
+    flex: 1.2;
+    overflow: hidden;
+    position: relative;
+    min-height: 400px;
+}
+
+/* Important: Image Fit Helper */
+.cinematic-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* This fixes tilt/aspect ratio issues usually */
+    /* object-position: center top; */
+    /* Optional tuning */
+    transition: transform 1.5s ease;
+}
+
+.card:hover .cinematic-img {
+    transform: scale(1.1);
+}
+
+.card-text {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-text h3 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    line-height: 1.1;
+}
+
+.card-text p {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--text-soft);
+}
+
+.highlight {
+    color: var(--accent);
+    font-weight: 600;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.4rem;
+}
+
+@media (min-width: 900px) {
+    .card {
+        flex-direction: row;
+        height: 600px;
+    }
+
+    .reverse .card {
+        flex-direction: row-reverse;
+    }
+}
+
+/* POWER SECTION - FLASHCARDS */
+.power-section {
+    text-align: center;
+    background: linear-gradient(transparent, rgba(255, 255, 255, 0.6), transparent);
+}
+
+.power-section h2 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.quote {
+    font-size: 1.8rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--primary);
+    margin-bottom: 50px;
+    max-width: 700px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.flashcard {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+    transition: transform 0.4s ease;
+    border: 1px solid transparent;
+}
+
+.flashcard:hover {
+    transform: translateY(-15px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-glow);
+}
+
+.flashcard .icon {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.flashcard h4 {
+    font-size: 1.4rem;
+    color: var(--text-main);
+}
+
+.flashcard p {
+    font-size: 1rem;
+    color: #888;
+}
+
+/* INTERACTIVE LOVE */
+.interactive-section h2 {
+    font-size: 3rem;
+    margin-bottom: 40px;
+}
+
+.buttons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.glow-btn {
+    padding: 25px;
+    background: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.4rem;
+    font-family: var(--font-heading);
+    color: var(--primary);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-btn:hover {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 10px 30px rgba(201, 24, 74, 0.4);
+    transform: scale(1.02);
+}
+
+.hidden-message {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.8s ease;
+    opacity: 0;
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 1.2rem;
+    padding: 0 20px;
+}
+
+.hidden-message.show {
+    max-height: 200px;
+    opacity: 1;
+    padding-top: 20px;
+    padding-bottom: 10px;
+}
+
+/* CLIMAX SECTION */
+.climax-section {
+    background: radial-gradient(circle, #FFF 0%, #FFF0F5 100%);
+    min-height: 80vh;
+    text-align: center;
+}
+
+.big-heart-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 6rem;
+    transition: transform 0.3s, filter 0.3s;
+    animation: heartBeat 1.5s infinite;
+}
+
+.big-heart-btn:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 20px rgba(255, 77, 109, 0.6));
+}
+
+.click-hint {
+    font-size: 1.2rem;
+    opacity: 0.6;
+    margin-top: 10px;
+    animation: fadeInOut 2s infinite;
+}
+
+.valentine-message {
+    margin-top: 50px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 1.5s ease;
+    filter: blur(5px);
+}
+
+.valentine-message.revealed {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+.valentine-message h1 {
+    font-size: 4rem;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.valentine-message .name {
+    font-family: var(--font-hand);
+    font-size: 6rem;
+    display: block;
+    color: var(--accent);
+}
+
+.response-buttons {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+    /* For absolute positioning of No button if needed */
+}
+
+.response-btn {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.yes {
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 5px 20px rgba(201, 24, 74, 0.4);
+}
+
+.yes:hover {
+    transform: scale(1.1);
+    background-color: #A4163C;
+}
+
+.no {
+    background-color: white;
+    color: var(--text-soft);
+    border: 2px solid #ddd;
+}
+
+/* Celebration Message */
+.hidden-celebration {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 1s ease;
+    margin-top: 20px;
+}
+
+.hidden-celebration.show {
+    max-height: 200px;
+    opacity: 1;
+}
+
+.hidden-celebration h2 {
+    font-size: 2.5rem;
+    color: var(--primary);
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 100px 20px;
+    background: white;
+}
+
+.handwritten {
+    font-family: var(--font-hand);
+    font-size: 3rem;
+    color: var(--text-soft);
+    margin-bottom: 30px;
+}
+
+.sign-off h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--primary);
+}
+
+/* ANIMATIONS */
+@keyframes zoomSlow {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.1);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes fadeInOut {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: TranslateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: TranslateY(0);
+    }
+}
+
+.delay-1 {
+    animation-delay: 0.4s;
+}
+
+.delay-2 {
+    animation-delay: 0.8s;
+}
+
+.delay-3 {
+    animation-delay: 1.2s;
+}
+
+.delay-4 {
+    animation-delay: 1.6s;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(80px);
+    transition: all 1.2s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Petal Styling */
+.petal {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    background: #FF4D6D;
+    border-radius: 15px 0 15px 0;
+    opacity: 0.6;
+    z-index: 999;
+    animation: drift 5s linear infinite;
+}
+
+@keyframes drift {
+    to {
+        transform: translateY(110vh) rotate(360deg) translateX(50px);
+    }
+}

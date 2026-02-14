@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Small Story</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Cinematic Background Music (Optional, user can add file) -->
+    <!-- <audio id="bg-music" src="music.mp3" loop></audio> -->
+
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+
+    <!-- 1. HERO SECTION (Full Screen, Emotional) -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-bg"></div> <!-- Separate BG for zoom effect -->
+
+        <div class="hero-content">
+            <h1 class="fade-in">Aishu <span class="heart-beat">❤️</span></h1>
+            <h2 class="fade-in delay-1">This is our story.</h2>
+            <p class="fade-in delay-2 signature">Made with love — from Purvik.</p>
+            <p class="fade-in delay-3 scroll-hint">Scroll slowly… some memories deserve to be felt.</p>
+        </div>
+
+        <div class="scroll-indicator fade-in delay-3">
+            <span>↓</span>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SECTION 1: THE DAY I SAW YOU -->
+        <section class="story-section hidden">
+            <div class="card glass-effect">
+                <div class="card-image-wrapper">
+                    <img src="images/first-day.jpg"
+                        onerror="this.src='https://placehold.co/800x600/FFC5C5/D90429?text=First+Sight'" alt="First Day"
+                        class="cinematic-img">
+                </div>
+                <div class="card-text">
+                    <h3>The Day I First Saw You</h3>
+                    <p>We were just two strangers in the same college.</p>
+                    <p>I remember seeing you for the first time, not knowing what to say.</p>
+                    <p class="highlight">I was nervous, quiet… and didn’t know that this moment would change everything.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: BECOMING US -->
+        <section class="story-section hidden reverse">
+            <div class="card glass-effect">
+                <div class="card-text">
+                    <h3>When We Started Becoming Us</h3>
+                    <p>Until the second semester, we were not really close. But slowly conversations grew longer.</p>
+                    <p>Being near you started to feel natural.</p>
+                    <p class="highlight">Without realizing it, my days were becoming brighter.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: HOW YOU CHANGED ME (Power Section) -->
+        <section class="power-section hidden">
+            <h2>How You Changed Me</h2>
+            <p class="quote">"You didn’t change me by force. You changed me by believing in me."</p>
+
+            <div class="grid-container">
+                <div class="flashcard delay-1">
+                    <span class="icon">🚫</span>
+                    <h4>Leaving Bad Habits</h4>
+                </div>
+                <div class="flashcard delay-2">
+                    <span class="icon">💪</span>
+                    <h4>Getting Stronger</h4>
+                    <p>Physically & Mentally</p>
+                </div>
+                <div class="flashcard delay-3">
+                    <span class="icon">🎓</span>
+                    <h4>Believing in Studies</h4>
+                </div>
+                <div class="flashcard delay-4">
+                    <span class="icon">🦁</span>
+                    <h4>Feeling Capable</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: A MOMENT OF TRUST -->
+        <section class="story-section hidden">
+            <div class="card glass-effect">
+                <div class="card-image-wrapper">
+                    <img src="images/drink-day.jpg"
+                        onerror="this.src='https://placehold.co/800x600/FFE4E1/D90429?text=Moment+of+Trust'"
+                        alt="Drinks" class="cinematic-img">
+                </div>
+                <div class="card-text">
+                    <h3>A Moment of Trust</h3>
+                    <p>The first time we shared a drink together wasn’t about the drink.</p>
+                    <p>It felt like trust.</p>
+                    <p class="highlight">Like we were slowly becoming safe with each other.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: QUIET MOMENT -->
+        <section class="story-section hidden reverse">
+            <div class="card glass-effect">
+                <div class="card-text">
+                    <h3>A Quiet Moment I’ll Never Forget</h3>
+                    <p>When I rested on your lap, everything became quiet.</p>
+                    <p>No noise. No rush. Just peace.</p>
+                    <p class="highlight">It felt like the world slowed down for us.</p>
+                </div>
+                <div class="card-image-wrapper">
+                    <img src="images/lap-day.jpg"
+                        onerror="this.src='https://placehold.co/800x600/FFE4E1/D90429?text=Peaceful+Moment'"
+                        alt="Lap Moment" class="cinematic-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE LOVE SECTION -->
+        <section class="interactive-section hidden">
+            <h2>Our Love ❤️</h2>
+            <div class="buttons-list">
+                <button class="glow-btn" onclick="revealMessage('msg1', this)">What I Love About You</button>
+                <div id="msg1" class="hidden-message">Your kindness, your laughter, and the way you look at me when I'm
+                    not looking.</div>
+
+                <button class="glow-btn" onclick="revealMessage('msg2', this)">Our Moments</button>
+                <div id="msg2" class="hidden-message">Every walk, every silence, every time we just sat together doing
+                    nothing.</div>
+
+                <button class="glow-btn" onclick="revealMessage('msg3', this)">Our Vision</button>
+                <div id="msg3" class="hidden-message">To grow together, support each other, and build a beautiful life.
+                </div>
+
+                <button class="glow-btn" onclick="revealMessage('msg4', this)">Future Us</button>
+                <div id="msg4" class="hidden-message">Happy, successful, and always holding hands.</div>
+            </div>
+        </section>
+
+        <!-- VALENTINE CLIMAX -->
+        <section class="climax-section hidden">
+            <div class="heart-container">
+                <button id="valentine-btn" class="big-heart-btn">
+                    <span class="heart-icon">❤️</span>
+                </button>
+                <p class="click-hint">Click gently...</p>
+            </div>
+
+            <div id="valentine-reveal" class="valentine-message">
+                <h1>Will you be my Valentine, <span class="name">Aishu?</span> 🌹</h1>
+
+                <div class="response-buttons">
+                    <button id="yes-btn" class="response-btn yes">YES ❤️</button>
+                    <button id="no-btn" class="response-btn no">NO 😢</button>
+                </div>
+
+                <div id="celebration" class="hidden-celebration">
+                    <h2>Hehe, I knew it! 💖</h2>
+                    <p>Can't wait to see you.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL FOOTER -->
+        <footer class="footer hidden">
+            <p class="handwritten">"You changed my life quietly… and I just wanted you to know."</p>
+            <div class="sign-off">
+                <p>With love,</p>
+                <h2>Purvik <span class="tiny-heart">❤️</span></h2>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
